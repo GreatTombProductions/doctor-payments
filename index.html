@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor-Pharma Payment Check</title>
+    <meta name="description" content="Search CMS Open Payments data to see what pharmaceutical and medical device companies paid your doctor. 984,000+ physicians, $3.3 billion in 2024.">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e8;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #fff;
+        }
+        .subtitle {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .subtitle a { color: #6688cc; text-decoration: none; }
+        .subtitle a:hover { text-decoration: underline; }
+        .stats-bar {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.2rem;
+            background: #12121a;
+            border-radius: 8px;
+            border: 1px solid #1e1e2e;
+        }
+        .stat { text-align: center; }
+        .stat-value { font-size: 1.3rem; font-weight: 700; color: #cc7744; }
+        .stat-label { font-size: 0.75rem; color: #666; text-transform: uppercase; letter-spacing: 0.03em; }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            font-size: 1rem;
+            border: 1px solid #2a2a3a;
+            border-radius: 8px;
+            background: #12121a;
+            color: #e0e0e8;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-box input:focus { border-color: #4466aa; }
+        .search-box input::placeholder { color: #555; }
+        .search-hint {
+            font-size: 0.78rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #333;
+            border-top-color: #cc7744;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .results-count {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 0.8rem;
+        }
+
+        .result-card {
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 8px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.6rem;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+        .result-card:hover { border-color: #3a3a5a; background: #16161f; }
+        .result-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 0.2rem;
+        }
+        .result-meta {
+            font-size: 0.82rem;
+            color: #888;
+        }
+        .result-amount {
+            float: right;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #cc7744;
+        }
+        .result-amount.high { color: #dd5544; }
+        .result-amount.very-high { color: #ff3333; }
+
+        /* Detail panel */
+        .detail-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+        }
+        .detail-overlay.active { display: block; }
+        .detail-panel {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #12121a;
+            border: 1px solid #2a2a3a;
+            border-radius: 12px;
+            padding: 2rem;
+            position: relative;
+        }
+        .detail-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .detail-close:hover { color: #fff; }
+        .detail-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.3rem;
+            padding-right: 2rem;
+        }
+        .detail-specialty {
+            font-size: 0.9rem;
+            color: #8899bb;
+            margin-bottom: 0.2rem;
+        }
+        .detail-location {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 1.2rem;
+        }
+        .detail-total {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #cc7744;
+            margin-bottom: 0.3rem;
+        }
+        .detail-total.high { color: #dd5544; }
+        .detail-total.very-high { color: #ff3333; }
+        .detail-tx {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #8899bb;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.6rem;
+            margin-top: 1.5rem;
+        }
+        .detail-section-title:first-of-type { margin-top: 0; }
+
+        .company-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #1a1a2a;
+        }
+        .company-row:last-child { border-bottom: none; }
+        .company-name {
+            font-size: 0.9rem;
+            color: #d0d0d8;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding-right: 1rem;
+        }
+        .company-amount {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #cc7744;
+            white-space: nowrap;
+        }
+
+        .type-bar {
+            display: flex;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+            background: #1a1a2a;
+        }
+        .type-bar-segment {
+            transition: width 0.3s;
+        }
+        .type-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            font-size: 0.8rem;
+        }
+        .type-legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .type-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .type-label { color: #999; }
+        .type-amount { color: #cc7744; font-weight: 600; }
+
+        .cms-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            font-size: 0.82rem;
+            color: #6688cc;
+            text-decoration: none;
+        }
+        .cms-link:hover { text-decoration: underline; }
+
+        /* Top lists */
+        .top-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #1e1e2e;
+        }
+        .top-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .top-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #1a1a2a;
+            cursor: pointer;
+        }
+        .top-card:hover .top-card-name { color: #fff; }
+        .top-card:last-child { border-bottom: none; }
+        .top-card-rank {
+            font-size: 0.8rem;
+            color: #555;
+            width: 2rem;
+            flex-shrink: 0;
+        }
+        .top-card-info { flex: 1; min-width: 0; }
+        .top-card-name {
+            font-size: 0.9rem;
+            color: #d0d0d8;
+            transition: color 0.2s;
+        }
+        .top-card-meta {
+            font-size: 0.78rem;
+            color: #666;
+        }
+        .top-card-amount {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #cc7744;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        /* Company index */
+        .company-index-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #1a1a2a;
+        }
+        .company-index-row:last-child { border-bottom: none; }
+        .company-index-name {
+            font-size: 0.9rem;
+            color: #d0d0d8;
+            flex: 1;
+        }
+        .company-index-recipients {
+            font-size: 0.8rem;
+            color: #666;
+            margin: 0 1rem;
+        }
+        .company-index-amount {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #cc7744;
+        }
+
+        .payment-type-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #1a1a2a;
+        }
+        .payment-type-row:last-child { border-bottom: none; }
+        .payment-type-name { font-size: 0.88rem; color: #d0d0d8; flex: 1; }
+        .payment-type-amount { font-size: 0.88rem; font-weight: 600; color: #cc7744; margin-left: 1rem; }
+
+        .disclaimer {
+            margin-top: 2rem;
+            padding: 1rem 1.2rem;
+            background: #12121a;
+            border: 1px solid #1e1e2e;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: #666;
+            line-height: 1.5;
+        }
+        .disclaimer a { color: #6688cc; }
+
+        .feedback-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.78rem;
+            color: #555;
+        }
+        .feedback-link a { color: #6688cc; text-decoration: none; }
+        .feedback-link a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem 0.5rem; }
+            h1 { font-size: 1.4rem; }
+            .stats-bar { gap: 1rem; padding: 0.8rem; }
+            .stat-value { font-size: 1.1rem; }
+            .detail-panel { padding: 1.2rem; }
+            .detail-name { font-size: 1.2rem; }
+            .detail-total { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Doctor-Pharma Payment Check</h1>
+        <div class="subtitle">
+            What did pharmaceutical and medical device companies pay your doctor in 2024?
+            <br>Source: <a href="https://openpaymentsdata.cms.gov/" target="_blank">CMS Open Payments</a>
+        </div>
+
+        <div class="stats-bar" id="statsBar">
+            <div class="stat">
+                <div class="stat-value" id="statRecipients">--</div>
+                <div class="stat-label">Physicians</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="statTotal">--</div>
+                <div class="stat-label">Total Payments</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="statTransactions">--</div>
+                <div class="stat-label">Transactions</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value" id="statCompanies">--</div>
+                <div class="stat-label">Companies</div>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by doctor name (e.g., Smith, Johnson)" autocomplete="off">
+        </div>
+        <div class="search-hint">Type a last name to search. We load the matching name index on first keystroke.</div>
+
+        <div id="results"></div>
+
+        <div id="topLists">
+            <div class="top-section">
+                <div class="top-title">Highest-Paid Physicians (2024)</div>
+                <div id="topRecipients"></div>
+            </div>
+            <div class="top-section">
+                <div class="top-title">Top Paying Companies (2024)</div>
+                <div id="topCompanies"></div>
+            </div>
+            <div class="top-section">
+                <div class="top-title">Payments by Type (2024)</div>
+                <div id="paymentTypes"></div>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            <strong>About this data:</strong> CMS Open Payments tracks payments from pharmaceutical and medical device companies to physicians and teaching hospitals. A payment doesn't necessarily indicate wrongdoing — payments include legitimate consulting, research, education, and even meals. This tool helps patients understand the financial relationships between their doctors and the companies whose products they prescribe.
+            <br><br>
+            Data source: <a href="https://openpaymentsdata.cms.gov/" target="_blank">CMS Open Payments</a>, Program Year 2024 (published January 2026). Data is self-reported by companies.
+        </div>
+
+        <div class="feedback-link">
+            Data issue or suggestion? <a href="https://greattombproductions.github.io/quest-board/" target="_blank">Submit feedback</a>
+        </div>
+    </div>
+
+    <div class="detail-overlay" id="detailOverlay">
+        <div class="detail-panel" id="detailPanel"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

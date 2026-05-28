@@ -1,0 +1,793 @@
+{
+  "program_year": 2024,
+  "total_recipients": 984802,
+  "total_amount": 3313801737.39,
+  "total_transactions": 15385047,
+  "matched_profiles": 983834,
+  "amount_brackets": {
+    "under_100": 366208,
+    "100_1k": 449814,
+    "1k_10k": 140195,
+    "10k_100k": 24264,
+    "100k_1m": 4104,
+    "over_1m": 217
+  },
+  "top_recipients": [
+    {
+      "name": "Hospital Of The Univ Of Penna",
+      "total": 189865999.68,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "ffdde7b10e33fa64f2065e4f5c6c2102"
+    },
+    {
+      "name": "Charles J Goodis",
+      "total": 91082706.03,
+      "specialty": "Endodontics",
+      "location": "Albuquerque, NM",
+      "hash": "810765835fad42505d0e8f1a01d80fda"
+    },
+    {
+      "name": "Dana-Farber Cancer Institute",
+      "total": 72470649.46,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "23d5a25e0ddd5acf5a137b340b7c0201"
+    },
+    {
+      "name": "Patrick J Edwards",
+      "total": 64794905.93,
+      "specialty": "Family Medicine",
+      "location": "Newton, IA",
+      "hash": "fe80c93f67df5171c2a304aec4de7426"
+    },
+    {
+      "name": "Massachusetts General Hospital",
+      "total": 39893587.19,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "ffbbf373fd4d32f9c8de84acf521721b"
+    },
+    {
+      "name": "Robert J Medoff",
+      "total": 26746052.32,
+      "specialty": "Orthopaedic Surgery",
+      "location": "Kailua, HI",
+      "hash": "be5425ddf3473b1eb995d12049bc977b"
+    },
+    {
+      "name": "Univ Of Mi Hospitals & Hlth Ctrs",
+      "total": 26084606.56,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "8e60b5388aded7da1c8df03ffaf5bf4b"
+    },
+    {
+      "name": "Nitin Goyal",
+      "total": 25000341.97,
+      "specialty": "Orthopaedic Surgery",
+      "location": "Arlington, VA",
+      "hash": "79ce74a445b60f1f5b7abeb650225e23"
+    },
+    {
+      "name": "Ivan Osorio",
+      "total": 17456052.97,
+      "specialty": "Neurology",
+      "location": "Kansas City, KS",
+      "hash": "c355295c96421ae270ad6836be7f28de"
+    },
+    {
+      "name": "Stephen S Burkhart",
+      "total": 17332176.23,
+      "specialty": "Orthopaedic Surgery",
+      "location": "San Antonio, TX",
+      "hash": "b76077166da7c2980460d509ea192747"
+    },
+    {
+      "name": "Kevin T Foley",
+      "total": 16529118.03,
+      "specialty": "Neurological Surgery",
+      "location": "Memphis, TN",
+      "hash": "a3982ba8c30ed316b657cdbd2f4f116d"
+    },
+    {
+      "name": "Childrens Hospital Corporation",
+      "total": 13401168.69,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "3329219a051623113a91c3fedc4b88ca"
+    },
+    {
+      "name": "Roger P Jackson",
+      "total": 10635152.06,
+      "specialty": "Orthopaedic Surgery of the Spine",
+      "location": "North Kansas City, MO",
+      "hash": "6d233af8ec2f4c53a0e568a149e7b7c8"
+    },
+    {
+      "name": "Ut Md Anderson Cancer Center",
+      "total": 9413192.39,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "f4d733e1a6209fedd23a1b98be99f224"
+    },
+    {
+      "name": "Cleveland Clinic Hospital",
+      "total": 9224675.3,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "694daa26fa1ad65835b666779a2ee128"
+    },
+    {
+      "name": "Seattle Childrens Hospital",
+      "total": 8050599.71,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "fec467da015ef0e25a7d1b174856a48c"
+    },
+    {
+      "name": "Brigham And Womens Hospital",
+      "total": 7925148.64,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "52741a767a43a18865d31902de14df55"
+    },
+    {
+      "name": "Daniel M Schwartz",
+      "total": 7852268.89,
+      "specialty": "Ophthalmology",
+      "location": "San Francisco, CA",
+      "hash": "3e85eab1da4a2a76bfdcd9696e4f48b0"
+    },
+    {
+      "name": "Emory University Hospital",
+      "total": 7848601.64,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "4e6b97d11a53a281e346032ace785757"
+    },
+    {
+      "name": "Erik N Kubiak",
+      "total": 7496959.72,
+      "specialty": "Orthopaedic Surgery",
+      "location": "Las Vegas, NV",
+      "hash": "57038753d8eeb1f4a323794596b7d302"
+    },
+    {
+      "name": "William Jay Binder",
+      "total": 7420997.1,
+      "specialty": "Plastic Surgery Within the Head and Neck",
+      "location": "Beverly Hills, CA",
+      "hash": "4bd82402351e75c1950941740b129bac"
+    },
+    {
+      "name": "Mark Frankle",
+      "total": 7333020.58,
+      "specialty": "Orthopaedic Surgery",
+      "location": "Temple Terrace, FL",
+      "hash": "f7079270c338d8479a05730780d6fb8b"
+    },
+    {
+      "name": "George Patrick Maxwell",
+      "total": 7220120.87,
+      "specialty": "Plastic Surgery",
+      "location": "Nashville, TN",
+      "hash": "810ab3e698d189cfc609d2c18ecb26c7"
+    },
+    {
+      "name": "University Of Washington Med Ctr",
+      "total": 7208194.57,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "49cc492aec9039819fc2b7a1a138a9fb"
+    },
+    {
+      "name": "Cedars-Sinai Medical Center",
+      "total": 7081782.03,
+      "specialty": "Teaching Hospital",
+      "location": "",
+      "hash": "8b7f935ad56b78bff971701a754c8423"
+    }
+  ],
+  "top_companies": [
+    {
+      "name": "Biontech Se",
+      "recipients": 49,
+      "amount": 180558678.59
+    },
+    {
+      "name": "Abbvie Inc.",
+      "recipients": 226682,
+      "amount": 156382683.18
+    },
+    {
+      "name": "Stryker Corporation",
+      "recipients": 32843,
+      "amount": 132155939.56
+    },
+    {
+      "name": "Medtronic, Inc.",
+      "recipients": 77479,
+      "amount": 117649216.79
+    },
+    {
+      "name": "Arthrex, Inc.",
+      "recipients": 4792,
+      "amount": 104199464.17
+    },
+    {
+      "name": "Edge Endo Llc",
+      "recipients": 9,
+      "amount": 91139126.87
+    },
+    {
+      "name": "Zimmer Biomet Holdings, Inc.",
+      "recipients": 7887,
+      "amount": 83904351.23
+    },
+    {
+      "name": "Intuitive Surgical, Inc.",
+      "recipients": 16346,
+      "amount": 72225869.29
+    },
+    {
+      "name": "Takeda Pharmaceuticals U.S.A., Inc.",
+      "recipients": 51978,
+      "amount": 71616186.53
+    },
+    {
+      "name": "Advanced Accelerator Applications",
+      "recipients": 1,
+      "amount": 63931988.05
+    },
+    {
+      "name": "Astrazeneca Pharmaceuticals Lp",
+      "recipients": 137395,
+      "amount": 63099381.56
+    },
+    {
+      "name": "Boston Scientific Corporation",
+      "recipients": 69800,
+      "amount": 61435975.82
+    },
+    {
+      "name": "Genentech, Inc.",
+      "recipients": 1725,
+      "amount": 59226516.38
+    },
+    {
+      "name": "Genzyme Corporation",
+      "recipients": 48514,
+      "amount": 55555370.76
+    },
+    {
+      "name": "Depuy Synthes Products, Inc.",
+      "recipients": 357,
+      "amount": 50211031.52
+    },
+    {
+      "name": "Smith+Nephew, Inc.",
+      "recipients": 23876,
+      "amount": 46443942.76
+    },
+    {
+      "name": "Amgen Inc.",
+      "recipients": 118382,
+      "amount": 44726299.61
+    },
+    {
+      "name": "Lilly Usa, Llc",
+      "recipients": 121278,
+      "amount": 43147650.97
+    },
+    {
+      "name": "Pfizer Inc.",
+      "recipients": 149338,
+      "amount": 42509658.86
+    },
+    {
+      "name": "Abbott Laboratories",
+      "recipients": 74474,
+      "amount": 38150793.58
+    },
+    {
+      "name": "Gilead Sciences, Inc.",
+      "recipients": 30020,
+      "amount": 37366614.1
+    },
+    {
+      "name": "Janssen Biotech, Inc.",
+      "recipients": 49779,
+      "amount": 30514845.95
+    },
+    {
+      "name": "E.R. Squibb & Sons, L.L.C.",
+      "recipients": 63600,
+      "amount": 30459989.42
+    },
+    {
+      "name": "Edwards Lifesciences Corporation",
+      "recipients": 19568,
+      "amount": 27838832.57
+    },
+    {
+      "name": "Henry Schein, Inc.",
+      "recipients": 1936,
+      "amount": 27402695.45
+    },
+    {
+      "name": "Globus Medical, Inc.",
+      "recipients": 4519,
+      "amount": 26667935.61
+    },
+    {
+      "name": "Novo Nordisk Inc",
+      "recipients": 110654,
+      "amount": 25453923.72
+    },
+    {
+      "name": "Glaxosmithkline, Llc.",
+      "recipients": 87328,
+      "amount": 25259587.16
+    },
+    {
+      "name": "Regeneron Healthcare Solutions, Inc.",
+      "recipients": 47006,
+      "amount": 24733176.83
+    },
+    {
+      "name": "Medical Device Business Services, Inc.",
+      "recipients": 7418,
+      "amount": 23864311.05
+    }
+  ],
+  "top_specialties": [
+    {
+      "name": "Teaching Hospital",
+      "count": 968,
+      "amount": 575797101.85
+    },
+    {
+      "name": "Orthopaedic Surgery",
+      "count": 15037,
+      "amount": 367629375.81
+    },
+    {
+      "name": "Family Medicine",
+      "count": 55697,
+      "amount": 123226247.31
+    },
+    {
+      "name": "Endodontics",
+      "count": 1987,
+      "amount": 102342241.81
+    },
+    {
+      "name": "Neurology",
+      "count": 10818,
+      "amount": 90594514.68
+    },
+    {
+      "name": "Dermatology",
+      "count": 10144,
+      "amount": 86688139.7
+    },
+    {
+      "name": "Neurological Surgery",
+      "count": 5328,
+      "amount": 82915744.32
+    },
+    {
+      "name": "Internal Medicine",
+      "count": 51467,
+      "amount": 71147409.83
+    },
+    {
+      "name": "Cardiovascular Disease",
+      "count": 16552,
+      "amount": 68255872.22
+    },
+    {
+      "name": "Gastroenterology",
+      "count": 13064,
+      "amount": 67443315.52
+    },
+    {
+      "name": "Psychiatry",
+      "count": 13648,
+      "amount": 67367019.54
+    },
+    {
+      "name": "Hematology & Oncology",
+      "count": 8475,
+      "amount": 65051797.95
+    },
+    {
+      "name": "Family",
+      "count": 100058,
+      "amount": 64982269.59
+    },
+    {
+      "name": "Ophthalmology",
+      "count": 13216,
+      "amount": 62862987.76
+    },
+    {
+      "name": "Surgery",
+      "count": 17367,
+      "amount": 61942977.83
+    },
+    {
+      "name": "Orthopaedic Surgery of the Spine",
+      "count": 1692,
+      "amount": 60280472.93
+    },
+    {
+      "name": "Physician Assistant",
+      "count": 63630,
+      "amount": 53471753.72
+    },
+    {
+      "name": "Adult Reconstructive Orthopaedic Surgery",
+      "count": 1047,
+      "amount": 49139555.74
+    },
+    {
+      "name": "Sports Medicine",
+      "count": 4008,
+      "amount": 47836665.73
+    },
+    {
+      "name": "Pulmonary Disease",
+      "count": 8600,
+      "amount": 44724526.32
+    },
+    {
+      "name": "Interventional Cardiology",
+      "count": 6144,
+      "amount": 43987792.6
+    },
+    {
+      "name": "Rheumatology",
+      "count": 4410,
+      "amount": 38298546.15
+    },
+    {
+      "name": "Medical Oncology",
+      "count": 3181,
+      "amount": 38142667.41
+    },
+    {
+      "name": "Urology",
+      "count": 9289,
+      "amount": 36058186.91
+    },
+    {
+      "name": "Clinical Cardiac Electrophysiology",
+      "count": 3058,
+      "amount": 32583868.54
+    }
+  ],
+  "states": {
+    "AA": {
+      "count": 29,
+      "amount": 8011.11
+    },
+    "AE": {
+      "count": 150,
+      "amount": 174564.7
+    },
+    "AK": {
+      "count": 1714,
+      "amount": 1569877.21
+    },
+    "AL": {
+      "count": 16269,
+      "amount": 33599287.2
+    },
+    "AP": {
+      "count": 107,
+      "amount": 116289.17
+    },
+    "AR": {
+      "count": 8462,
+      "amount": 12727209.29
+    },
+    "AS": {
+      "count": 2,
+      "amount": 731.62
+    },
+    "AZ": {
+      "count": 21284,
+      "amount": 64123498.32
+    },
+    "CA": {
+      "count": 94692,
+      "amount": 304862776.33
+    },
+    "CO": {
+      "count": 16510,
+      "amount": 52301158.44
+    },
+    "CT": {
+      "count": 12332,
+      "amount": 32036082.73
+    },
+    "DC": {
+      "count": 3476,
+      "amount": 20771075.71
+    },
+    "DE": {
+      "count": 3377,
+      "amount": 3660276.82
+    },
+    "FL": {
+      "count": 80888,
+      "amount": 207775396.24
+    },
+    "GA": {
+      "count": 33249,
+      "amount": 69352435.67
+    },
+    "GU": {
+      "count": 60,
+      "amount": 15082.44
+    },
+    "HI": {
+      "count": 3613,
+      "amount": 32684512.05
+    },
+    "IA": {
+      "count": 7377,
+      "amount": 78937448.87
+    },
+    "ID": {
+      "count": 4828,
+      "amount": 12129782.17
+    },
+    "IL": {
+      "count": 37006,
+      "amount": 101098337.26
+    },
+    "IN": {
+      "count": 19764,
+      "amount": 39629590.59
+    },
+    "KS": {
+      "count": 8792,
+      "amount": 33074558.83
+    },
+    "KY": {
+      "count": 16352,
+      "amount": 35504361.93
+    },
+    "LA": {
+      "count": 16886,
+      "amount": 29133976.24
+    },
+    "MA": {
+      "count": 20109,
+      "amount": 69274386.34
+    },
+    "MD": {
+      "count": 19520,
+      "amount": 49991569.91
+    },
+    "ME": {
+      "count": 2492,
+      "amount": 2923382.35
+    },
+    "MI": {
+      "count": 32102,
+      "amount": 67956673.56
+    },
+    "MN": {
+      "count": 10135,
+      "amount": 48700595.25
+    },
+    "MO": {
+      "count": 20106,
+      "amount": 53963898.06
+    },
+    "MP": {
+      "count": 3,
+      "amount": 1232.6
+    },
+    "MS": {
+      "count": 9729,
+      "amount": 14384871.38
+    },
+    "MT": {
+      "count": 2656,
+      "amount": 2619804.67
+    },
+    "NC": {
+      "count": 32888,
+      "amount": 88392064.65
+    },
+    "ND": {
+      "count": 2170,
+      "amount": 1819422.47
+    },
+    "NE": {
+      "count": 6704,
+      "amount": 8668109.34
+    },
+    "NH": {
+      "count": 3614,
+      "amount": 7282854.6
+    },
+    "NJ": {
+      "count": 30175,
+      "amount": 58306333.05
+    },
+    "NM": {
+      "count": 4679,
+      "amount": 96930119.15
+    },
+    "NV": {
+      "count": 8638,
+      "amount": 27245465.3
+    },
+    "NY": {
+      "count": 66335,
+      "amount": 197201558.56
+    },
+    "OH": {
+      "count": 39007,
+      "amount": 93023960.69
+    },
+    "OK": {
+      "count": 11019,
+      "amount": 22621947.86
+    },
+    "OR": {
+      "count": 8534,
+      "amount": 18024700.57
+    },
+    "PA": {
+      "count": 42827,
+      "amount": 112032556.11
+    },
+    "PR": {
+      "count": 6434,
+      "amount": 7650190.69
+    },
+    "RI": {
+      "count": 3032,
+      "amount": 6734492.71
+    },
+    "SC": {
+      "count": 17002,
+      "amount": 33964534.43
+    },
+    "SD": {
+      "count": 2765,
+      "amount": 6958132.77
+    },
+    "TN": {
+      "count": 24485,
+      "amount": 80784407.08
+    },
+    "TX": {
+      "count": 83079,
+      "amount": 205061507.71
+    },
+    "UT": {
+      "count": 8514,
+      "amount": 29315832.33
+    },
+    "VA": {
+      "count": 24272,
+      "amount": 77921742.61
+    },
+    "VI": {
+      "count": 32,
+      "amount": 31535.45
+    },
+    "VT": {
+      "count": 457,
+      "amount": 1387601.3
+    },
+    "WA": {
+      "count": 15293,
+      "amount": 41722147.12
+    },
+    "WI": {
+      "count": 10779,
+      "amount": 29604567.28
+    },
+    "WV": {
+      "count": 5714,
+      "amount": 8058931.66
+    },
+    "WY": {
+      "count": 1144,
+      "amount": 1722106.39
+    }
+  },
+  "payment_types": [
+    {
+      "type": "Charitable Contribution",
+      "amount": 846848447.24,
+      "transactions": 15053
+    },
+    {
+      "type": "Compensation for services other than consulting",
+      "amount": 694537281.92,
+      "transactions": 238656
+    },
+    {
+      "type": "Consulting Fee",
+      "amount": 556511013.36,
+      "transactions": 185882
+    },
+    {
+      "type": "Food and Beverage",
+      "amount": 411750205.99,
+      "transactions": 14101484
+    },
+    {
+      "type": "Space rental or facility fees",
+      "amount": 213455946.96,
+      "transactions": 413
+    },
+    {
+      "type": "Travel and Lodging",
+      "amount": 202500154.23,
+      "transactions": 588784
+    },
+    {
+      "type": "Royalty or License",
+      "amount": 123006050.75,
+      "transactions": 7263
+    },
+    {
+      "type": "Education",
+      "amount": 67045121.22,
+      "transactions": 151641
+    },
+    {
+      "type": "Honoraria",
+      "amount": 43422895.74,
+      "transactions": 16448
+    },
+    {
+      "type": "Compensation for serving as faculty for unaccredited/non-certified CE",
+      "amount": 40810437.36,
+      "transactions": 7687
+    },
+    {
+      "type": "Grant",
+      "amount": 37760404.98,
+      "transactions": 17141
+    },
+    {
+      "type": "Current or prospective ownership or investment interest",
+      "amount": 33805521.36,
+      "transactions": 7511
+    },
+    {
+      "type": "Compensation for serving as faculty for accredited/certified CE",
+      "amount": 32855299.95,
+      "transactions": 14013
+    },
+    {
+      "type": "Gift",
+      "amount": 4477575.77,
+      "transactions": 25972
+    },
+    {
+      "type": "Research",
+      "amount": 4404911.72,
+      "transactions": 696
+    },
+    {
+      "type": "Entertainment",
+      "amount": 610468.84,
+      "transactions": 6403
+    }
+  ],
+  "data_source": "CMS Open Payments (Program Year 2024)",
+  "data_url": "https://openpaymentsdata.cms.gov/"
+}
